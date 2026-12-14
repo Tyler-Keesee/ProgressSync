@@ -27,7 +27,7 @@ Open **http://localhost:8000/** in Edge or Chrome while the server runs; press *
 
 ![RescuePC Logo](assets/logo.png)
 
-**ProgressSync** is a streamlined web application designed to help computer repair technicians and IT professionals track daily progress on repair jobs, maintain detailed logs, and synchronize information across devices.
+**ProgressSync** is a streamlined web application designed to help computer repair technicians and IT professionals track daily progress on repair jobs, maintain detailed logs, and maintain records locally in a browser. Cross-device synchronization is not implemented.
 
 ![Version](https://img.shields.io/badge/version-1.2.0-blue)
 ![License](https://img.shields.io/badge/license-unspecified-lightgrey)
@@ -123,7 +123,7 @@ Toggle between light and dark mode using the "Switch Theme" button in the header
 
 ### Settings
 
-The application settings can be modified in `config/settings.json`:
+The following settings are a historical configuration example, not an implemented settings interface. The current browser UI uses local storage and a fixed 20-entry page size:
 
 ```json
 {
@@ -162,7 +162,7 @@ RescuePC-ProgressSync/
 ├── index.html               # Main HTML file
 ├── style.css                # Main stylesheet
 ├── main.js                  # Main JavaScript file
-├── main.py                  # Python server (optional)
+├── main.py                  # Separate command-line logger
 ├── logs.json                # Data storage file
 └── README.md                # This file
 ```
@@ -172,7 +172,7 @@ RescuePC-ProgressSync/
 ProgressSync stores all data locally in your browser's localStorage by default. For additional security and backup:
 
 - Use the Export Data feature regularly
-- Enable the automatic commit script if using Git
+- Do not automatically commit private repair logs or exported data. Git does not synchronize browser local storage.
 - Do not store sensitive client information in the application
 
 ## 🔄 Git Integration
@@ -186,7 +186,7 @@ The `src/scripts/daily_commit.sh` script can be set up to automatically commit y
 
 2. Set up a cron job (Linux/macOS) or Task Scheduler (Windows) to run the script daily.
 
-3. Ensure the `autoCommit` setting is enabled in `config/settings.json`.
+3. The browser does not read this setting; the scripts must be reviewed and invoked separately. Never commit customer or sensitive data.
 
 ## 🐛 Troubleshooting
 
