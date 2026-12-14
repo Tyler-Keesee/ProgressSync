@@ -30,3 +30,8 @@ jobs:
           python-version: '3.11'
       - run: python -m py_compile main.py
       - run: python -m json.tool logs.json > /dev/null
+
+      - name: Install browser test tool
+        run: npm install --no-save --package-lock=false playwright@1.66.0
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/browser-smoke.cjs
