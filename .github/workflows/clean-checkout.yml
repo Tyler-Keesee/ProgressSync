@@ -1,0 +1,32 @@
+name: Clean checkout static checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify required local assets
+        run: |
+          test -s "index.html"
+          test -s "style.css"
+          test -s "assets/logo.png"
+          test -s "logs.json"
+          test -s "main.py"
+          test -s "main.js"
+      - name: Check JavaScript syntax
+        run: |
+          node --check main.js
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m py_compile main.py
+      - run: python -m json.tool logs.json > /dev/null
