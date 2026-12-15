@@ -66,7 +66,6 @@
             id="searchLogs" 
             placeholder="Search logs..." 
             aria-label="Search logs"
-            onkeyup="filterLogs()"
           >
           <button id="clearSearch" class="btn btn-sm" aria-label="Clear search">✕</button>
         </div>
@@ -77,6 +76,7 @@
         <button class="filter-btn" data-filter="in-progress">In Progress</button>
         <button class="filter-btn" data-filter="completed">Completed</button>
         <button class="filter-btn" data-filter="waiting">Waiting</button>
+        <button class="filter-btn" data-filter="customer-action">Customer Action</button>
       </div>
       
       <ul id="logList"></ul>
@@ -93,7 +93,7 @@
       <div class="footer-links">
         <a href="docs/README.md">Documentation</a>
         <span class="separator">|</span>
-        <a href="https://github.com/RescuePC-Repairs/ProgressSync">GitHub</a>
+        <a href="https://github.com/Tyler-Keesee/ProgressSync">GitHub</a>
         <span class="separator">|</span>
         <a href="#" id="exportDataBtn">Export Data</a>
       </div>
